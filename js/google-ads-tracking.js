@@ -60,14 +60,42 @@
   }
   function acquisition(){
     var data={},url=new URL(location.href),key='voyager_measurement_attribution_v1';
+    var shared='voyager_acquisition_v2',suffix='; Domain=voyagerballoons.eu; Path=/; SameSite=Lax; Secure',savedAt=0;
+    function readCookie(name){try{var entry=document.cookie.split(';').map(function(x){return x.trim();}).find(function(x){return x.indexOf(name+'=')===0;});return entry?decodeURIComponent(entry.slice(name.length+1)):'';}catch(e){return '';}}
     try{data=JSON.parse(sessionStorage.getItem(key)||'{}');}catch(e){}
     if(!data||typeof data!=='object'||Array.isArray(data))data={};
+    // The landing page and checkout have separate sessionStorage origins.
+    // Only consented, bounded acquisition fields cross that boundary.
+    try{var sharedValue=JSON.parse(readCookie(shared)||'{}');
+      if(sharedValue.v===2&&Number.isFinite(sharedValue.savedAt)&&sharedValue.savedAt<=Date.now()&&Date.now()-sharedValue.savedAt<2592000000&&sharedValue.data&&typeof sharedValue.data==='object'&&!Array.isArray(sharedValue.data)){
+        data=sharedValue.data;savedAt=sharedValue.savedAt;
+      }
+    }catch(e){}
+    var before=JSON.stringify(data);
     var fields=consent.analytics?['utm_source','utm_medium','utm_campaign','utm_content','utm_term']:[];
     if(consent.ads)fields=fields.concat(['gclid','gbraid','wbraid','fbclid']);
     if(consent.analytics&&url.searchParams.get('utm_source')&&['utm_source','utm_medium','utm_campaign','utm_content'].some(function(k){return (url.searchParams.get(k)||'')!==(data[k]||'');}))data={};
-    fields.forEach(function(k){var v=url.searchParams.get(k);if(v&&!data[k])data[k]=v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,500);});
-    Object.keys(data).forEach(function(k){if(fields.indexOf(k)<0)delete data[k];});
+    var clickFields=['gclid','gbraid','wbraid','fbclid'];
+    if(consent.ads&&clickFields.some(function(k){var v=url.searchParams.get(k);return v&&v!==data[k];}))clickFields.forEach(function(k){delete data[k];});
+    fields.forEach(function(k){var v=url.searchParams.get(k);if(v)data[k]=v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,k.indexOf('utm_')===0?160:500);});
+    Object.keys(data).forEach(function(k){if(fields.indexOf(k)<0||typeof data[k]!=='string'||!data[k]||data[k].length>500||/[\u0000-\u001f\u007f]/.test(data[k]))delete data[k];});
     try{if(fields.length)sessionStorage.setItem(key,JSON.stringify(data));else sessionStorage.removeItem(key);}catch(e){}
+    if(Object.keys(data).length){
+      if(!savedAt||JSON.stringify(data)!==before){savedAt=Date.now();var value=encodeURIComponent(JSON.stringify({v:2,savedAt:savedAt,data:data}));
+        // Keep below the browser's per-cookie limit; never persist arbitrary URL data.
+        if(value.length<=3600)document.cookie=shared+'='+value+'; Max-Age=2592000'+suffix;
+      }
+    }else if(readCookie(shared))document.cookie=shared+'=; Max-Age=0'+suffix;
+    if(consent.ads){
+      var incoming=url.searchParams.get('fbclid'),fbc=readCookie('_fbc');
+      if(incoming&&/^[A-Za-z0-9_.~-]{1,500}$/.test(incoming)&&(!fbc||fbc.split('.').slice(3).join('.')!==incoming)){
+        fbc='fb.1.'+Date.now()+'.'+incoming;document.cookie='_fbc='+encodeURIComponent(fbc)+'; Max-Age=7776000'+suffix;
+      }
+      ['fbc','fbp'].forEach(function(k){var value=k==='fbc'?fbc:readCookie('_fbp');if(/^fb\.[0-9]\.[0-9]{10,16}\.[A-Za-z0-9_.~-]{1,500}$/.test(value))data[k]=value;});
+    }else{
+      // Remove both shared and legacy host-only copies on withdrawal.
+      ['_fbc','_fbp'].forEach(function(k){document.cookie=k+'=; Max-Age=0'+suffix;document.cookie=k+'=; Max-Age=0; Path=/; SameSite=Lax; Secure';document.cookie=k+'=; Max-Age=0; Domain='+location.hostname+'; Path=/; SameSite=Lax; Secure';});
+    }
     var oppref=openaiClick();if(oppref)data.oppref=oppref;
     return data;
   }
@@ -79,7 +107,13 @@
   }
 
   var partnerLoaded=false,partnerReady={openai:false,meta:false};
+  function metaDispatches(){
+    var result={};try{var stored=JSON.parse(window.localStorage.getItem('voyager_meta_dispatched_v1')||'{}');
+      Object.keys(stored).forEach(function(k){if(/^vbs-[A-Za-z0-9]{5,12}$/.test(k)&&Number.isFinite(stored[k])&&stored[k]<=Date.now()&&Date.now()-stored[k]<7776000000)result[k]=stored[k];});
+    }catch(e){}return result;
+  }
   function partnerConsent(){
+    if(!consent.ads)try{window.localStorage.removeItem('voyager_meta_dispatched_v1');}catch(e){}
     try{if(window.oaiq)window.oaiq('consent',consent.ads);}catch(e){}
     try{if(window.fbq)window.fbq('consent',consent.ads?'grant':'revoke');}catch(e){}
     if(!consent.ads||partnerLoaded)return;
@@ -103,12 +137,14 @@
       if(!partnerReady[provider])return;
       var key='voyager_purchase_dispatched_'+provider+'_'+p.transaction_id;
       try{if(sessionStorage.getItem(key)==='dispatched')return;}catch(e){}
+      if(provider==='meta'&&metaDispatches()[p.transaction_id])return;
       if(sent[key])return;
       try{
         if(provider==='openai')window.oaiq('measure','order_created',{type:'contents',amount:Math.round(p.value*100),currency:p.currency},{event_id:p.transaction_id,opt_out:true});
-        else window.fbq('trackSingle','231034488264198','Purchase',{value:p.value,currency:p.currency},{eventID:p.transaction_id});
+        else window.fbq('trackSingle','231034488264198','Purchase',{value:p.value,currency:p.currency,content_type:'product',num_items:p.items.reduce(function(n,item){return n+(Number(item.quantity)||0);},0),contents:p.items.map(function(item){return {id:item.item_id,quantity:item.quantity,item_price:item.price};})},{eventID:p.transaction_id});
         sent[key]=true;
         try{sessionStorage.setItem(key,'dispatched');}catch(e){}
+        if(provider==='meta')try{var ledger=metaDispatches();ledger[p.transaction_id]=Date.now();var bounded={};Object.keys(ledger).sort(function(a,b){return ledger[b]-ledger[a];}).slice(0,200).forEach(function(k){bounded[k]=ledger[k];});window.localStorage.setItem('voyager_meta_dispatched_v1',JSON.stringify(bounded));}catch(e){}
       }catch(e){/* Leave this provider retryable; do not suppress the other. */}
     });
   }
@@ -176,7 +212,7 @@
 
     var acquisition = window.voyagerMeasurement ? window.voyagerMeasurement.attribution() : {};
     destination.searchParams.delete('oppref');
-    Object.keys(acquisition).forEach(function (field) {
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid','oppref'].forEach(function (field) {
       var value = acquisition[field];
       if (value && !destination.searchParams.has(field)) destination.searchParams.set(field, value);
     });
@@ -208,3 +244,4 @@
     // Navigation never waits for an analytics request.
   }, true);
 })();
+
