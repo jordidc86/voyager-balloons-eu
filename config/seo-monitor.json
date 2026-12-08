@@ -154,7 +154,7 @@
   "ai_visibility": {
     "providers": [
       {"name": "chat_gpt", "model_name": "gpt-4.1-mini"},
-      {"name": "gemini", "model_name": "gemini-2.5-flash"},
+      {"name": "gemini", "model_name": "gemini-2.5-flash-lite"},
       {"name": "perplexity", "model_name": "sonar"}
     ],
     "prompts": [
@@ -172,7 +172,7 @@
     {"name": "Reserva Classic", "kind": "page", "url": "https://tienda.voyagerballoons.eu/reservar?producto=classic", "expected_text": ["Reserva tu vuelo en Segovia", "Classic", "129"], "expected_robots": "noindex", "severity": "P0"},
     {"name": "Reserva Comfort", "kind": "page", "url": "https://tienda.voyagerballoons.eu/reservar?producto=comfort", "expected_text": ["Reserva tu vuelo en Segovia", "Comfort", "169"], "expected_robots": "noindex", "severity": "P0"},
     {"name": "Billete regalo", "kind": "page", "url": "https://tienda.voyagerballoons.eu/regalar", "expected_text": ["Billete", "129", "169"], "expected_robots": "noindex", "severity": "P0"},
-    {"name": "Braganca Ao Sabor", "kind": "page", "url": "https://www.aosabordovento.net/voo-de-balao-braganca", "expected_text": ["205", "Reservar por", "Pagamento por transferência bancária"], "severity": "P0"}
+    {"name": "Braganca Ao Sabor", "kind": "page", "url": "https://www.aosabordovento.net/voo-de-balao-braganca", "expected_text": ["205", "Reservar por", "MB WAY", "transferência bancária"], "severity": "P0"}
   ],
   "thresholds": {
     "health_timeout_seconds": 25,

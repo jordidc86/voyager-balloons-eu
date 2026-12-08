@@ -33,8 +33,20 @@ class CurrentContracts(unittest.TestCase):
         for name, price in [('Reserva Classic', '129'), ('Reserva Comfort', '169')]:
             self.assertEqual(probes[name]['expected_text'], ['Reserva tu vuelo en Segovia', name.split()[1], price])
             self.assertEqual(probes[name]['expected_robots'], 'noindex')
-        self.assertEqual(probes['Braganca Ao Sabor']['expected_text'], ['205', 'Reservar por', 'Pagamento por transferência bancária'])
+        self.assertEqual(probes['Braganca Ao Sabor']['expected_text'], ['205', 'Reservar por', 'MB WAY', 'transferência bancária'])
         pages = [p for p in CONFIG['strategic_pages'] if p['name'] in ('Braganza ES', 'Braganca PT', 'Braganca EN') and 'voyagerballoons' in p['url']]
         self.assertEqual(len(pages), 3)
         for p in pages:
             self.assertEqual(p['required_text'], ['205'])
+
+    def test_mbway_copy_change_does_not_report_a_commercial_outage(self):
+        probe = next(p for p in self.probes() if p['name'] == 'Braganca Ao Sabor')
+        body = '<main><h1>Voo em Bragança</h1><button>Reservar por 205 €</button><span>Pagamento por MB WAY ou transferência bancária</span></main>'
+        response = FakeResponse(text=body, url=probe['url'])
+        self.assertEqual(commerce._page_probe(probe, response), [])
+        for removed in ('205', 'Reservar por', 'MB WAY', 'transferência bancária'):
+            with self.subTest(missing=removed):
+                alerts = commerce._page_probe(probe, FakeResponse(text=body.replace(removed, ''), url=probe['url']))
+                self.assertEqual(len(alerts), 1)
+                self.assertEqual(alerts[0].severity, 'P0')
+                self.assertIn(removed, alerts[0].metadata['missing'])
