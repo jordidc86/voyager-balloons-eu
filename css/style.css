@@ -1434,3 +1434,37 @@ ul {
   .legal-links a { display:flex; align-items:center; min-height:44px; }
   body:not(.with-mobile-cta) .footer { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
 }
+
+
+/* Mobile navigation: solid paper in the browser top layer. */
+.mobile-navigation-dialog:not([open]) { display:none !important; }
+.mobile-navigation-dialog[open] {
+    position:fixed; inset:0; margin:max(12px,env(safe-area-inset-top)) auto auto;
+    width:calc(100% - 24px); max-width:540px;
+    max-height:calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    padding:0 16px 16px; border:1px solid #d5d4ce; border-radius:16px;
+    background:#FAF9F6 !important; color:#2C3539; opacity:1 !important;
+    box-shadow:0 24px 80px #0005; line-height:1.5;
+}
+.mobile-navigation-dialog::backdrop { background:rgba(11,15,25,.72); }
+.mobile-navigation-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px; position:sticky; top:0; background:#FAF9F6; z-index:1; border-bottom:1px solid #deddd7; margin-bottom:8px; }
+.mobile-navigation-heading>a { color:#2C3539; font-size:1.1rem; font-weight:700; }
+.mobile-navigation-close { width:44px; height:44px; flex:none; border:1px solid #d5d4ce; border-radius:10px; background:#fff; color:#2C3539; font:32px/1 system-ui; cursor:pointer; }
+.mobile-navigation-dialog .nav-links {
+    position:static !important; inset:auto !important; display:flex !important;
+    flex-direction:column !important; align-items:stretch !important; gap:0 !important;
+    width:100% !important; margin:0 !important; padding:0 !important;
+    background:#FAF9F6 !important; border:0 !important; box-shadow:none !important;
+    border-radius:0 !important; opacity:1 !important; pointer-events:auto !important;
+    transform:none !important; transition:none !important; white-space:normal !important;
+}
+.mobile-navigation-dialog .nav-links a:not(.btn) { color:#2C3539 !important; padding:14px 12px !important; font-size:1rem !important; min-height:48px; }
+.mobile-navigation-dialog .nav-links .btn { margin-top:8px !important; width:100% !important; min-height:48px; color:#2C3539; }
+.mobile-navigation-dialog a:focus-visible, .mobile-navigation-dialog button:focus-visible { outline:3px solid #775d0b; outline-offset:2px; }
+html.navigation-modal-open { overflow:hidden !important; }
+html.navigation-modal-open .mobile-booking-bar, html.navigation-modal-open .whatsapp-float { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+
+.mobile-navigation-dialog .nav-links a:not(.btn)::after { display:none !important; }
+.mobile-navigation-dialog .nav-links a:not(.btn):hover { background:#eeede7; border-radius:8px; }

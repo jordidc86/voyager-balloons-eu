@@ -16,29 +16,77 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => window.requestAnimationFrame(toggleNavbarState));
     toggleNavbarState();
 
+    // A native modal gives navigation a real top layer, focus containment and
+    // inert background, independent of fixed CTA z-index and header filters.
+    let navigationDialog = null;
+    let navigationPlaceholder = null;
+    let savedScroll = 0;
+    let savedBodyStyle = null;
+    let restoreNavigation = () => {};
+    const english = document.documentElement.lang.toLowerCase().startsWith('en');
     const closeNavigation = () => {
         if (!navbar || !navToggle) return;
+        if (navigationDialog?.open) { navigationDialog.close(); restoreNavigation(); return; }
         navbar.classList.remove('nav-open');
         navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Abrir menú');
+        navToggle.setAttribute('aria-label', english ? 'Open menu' : 'Abrir menú');
         toggleNavbarState();
     };
-
     if (navbar && navToggle && navLinks) {
+        navigationDialog = document.createElement('dialog');
+        navigationDialog.className = 'mobile-navigation-dialog';
+        navigationDialog.setAttribute('aria-label', english ? 'Main navigation' : 'Navegación principal');
+        const heading = document.createElement('div');
+        heading.className = 'mobile-navigation-heading';
+        const brand = document.createElement('a');
+        brand.href = english ? '/en/' : '/';
+        brand.textContent = 'Voyager Balloons';
+        const close = document.createElement('button');
+        close.type = 'button'; close.className = 'mobile-navigation-close';
+        close.setAttribute('aria-label', english ? 'Close menu' : 'Cerrar menú');
+        close.textContent = '×';
+        heading.append(brand, close); navigationDialog.append(heading);
+        document.body.append(navigationDialog);
+        close.addEventListener('click', closeNavigation);
+        navigationDialog.addEventListener('cancel', event => { event.preventDefault(); closeNavigation(); });
+        navigationDialog.addEventListener('click', event => {
+            if (event.target !== navigationDialog) return;
+            const r = navigationDialog.getBoundingClientRect();
+            if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeNavigation();
+        });
+        restoreNavigation = () => {
+            if (!navigationPlaceholder) return;
+            navigationPlaceholder.replaceWith(navLinks); navigationPlaceholder = null;
+            document.documentElement.classList.remove('navigation-modal-open');
+            if (savedBodyStyle !== null) {
+                if (savedBodyStyle) document.body.setAttribute('style', savedBodyStyle);
+                else document.body.removeAttribute('style');
+                savedBodyStyle = null;
+                window.scrollTo({top:savedScroll, left:0, behavior:'instant'});
+            }
+            closeNavigation();
+            navToggle.focus({preventScroll:true});
+        };
+        navigationDialog.addEventListener('close', restoreNavigation);
         navToggle.addEventListener('click', () => {
-            const isOpen = navbar.classList.toggle('nav-open');
-            navToggle.setAttribute('aria-expanded', String(isOpen));
-            navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+            if (navigationDialog.open) { closeNavigation(); return; }
+            savedScroll = window.scrollY;
+            savedBodyStyle = document.body.getAttribute('style') || '';
+            navigationPlaceholder = document.createComment('primary navigation');
+            navLinks.replaceWith(navigationPlaceholder);
+            navigationDialog.append(navLinks);
+            document.documentElement.classList.add('navigation-modal-open');
+            Object.assign(document.body.style, {position:'fixed',top:`-${savedScroll}px`,width:'100%',overflow:'hidden'});
+            navbar.classList.add('nav-open');
+            navToggle.setAttribute('aria-expanded','true');
+            navToggle.setAttribute('aria-label', english ? 'Close menu' : 'Cerrar menú');
             toggleNavbarState();
+            navigationDialog.showModal();
+            close.focus({preventScroll:true});
         });
-
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeNavigation);
-        });
-
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') closeNavigation();
-        });
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNavigation));
+        window.matchMedia('(min-width:1101px)').addEventListener('change', event => { if (event.matches) closeNavigation(); });
+        window.addEventListener('pagehide', closeNavigation);
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -121,3 +169,4 @@ document.addEventListener('DOMContentLoaded', () => {
     applyReviewsConsent();
     window.addEventListener('voyager:consent', applyReviewsConsent);
 });
+
