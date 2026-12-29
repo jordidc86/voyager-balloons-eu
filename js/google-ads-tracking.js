@@ -65,6 +65,7 @@
   }
   function acquisition(){
     var data={},url=new URL(location.href),key='voyager_measurement_attribution_v1';
+    var sunsetPath=/^\/(?:sunset|vuelo-en-globo-segovia-tarde|en\/sunset-balloon-flight-segovia)(?:\.html)?\/?$/.test(url.pathname);
     var shared='voyager_acquisition_v2',suffix='; Domain=voyagerballoons.eu; Path=/; SameSite=Lax; Secure',savedAt=0;
     function readCookie(name){try{var entry=document.cookie.split(';').map(function(x){return x.trim();}).find(function(x){return x.indexOf(name+'=')===0;});return entry?decodeURIComponent(entry.slice(name.length+1)):'';}catch(e){return '';}}
     try{data=JSON.parse(sessionStorage.getItem(key)||'{}');}catch(e){}
@@ -77,12 +78,22 @@
       }
     }catch(e){}
     var before=JSON.stringify(data);
+    // Preserve the entry context only for this known Sunset journey, using the existing consented acquisition envelope.
+    var sunsetNewOrigin=sunsetPath&&((consent.analytics&&url.searchParams.get('utm_source')&&['utm_source','utm_medium','utm_campaign','utm_content'].some(function(k){return (url.searchParams.get(k)||'')!==(data[k]||'');}))||(consent.ads&&['gclid','gbraid','wbraid','fbclid'].some(function(k){var v=url.searchParams.get(k);return v&&v!==data[k];})));
     var fields=consent.analytics?['utm_source','utm_medium','utm_campaign','utm_content','utm_term']:[];
     if(consent.ads)fields=fields.concat(['gclid','gbraid','wbraid','fbclid']);
     if(consent.analytics&&url.searchParams.get('utm_source')&&['utm_source','utm_medium','utm_campaign','utm_content'].some(function(k){return (url.searchParams.get(k)||'')!==(data[k]||'');}))data={};
     var clickFields=['gclid','gbraid','wbraid','fbclid'];
     if(consent.ads&&clickFields.some(function(k){var v=url.searchParams.get(k);return v&&v!==data[k];}))clickFields.forEach(function(k){delete data[k];});
-    fields.forEach(function(k){var v=url.searchParams.get(k);if(v)data[k]=v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,k.indexOf('utm_')===0?160:500);});
+    if(sunsetPath&&consent.analytics){
+      fields=fields.concat(['landing_path','referrer_host']);
+      if(sunsetNewOrigin||!(/^\/(?:sunset|vuelo-en-globo-segovia-tarde|en\/sunset-balloon-flight-segovia)(?:\.html)?\/?$/.test(data.landing_path||''))){
+        data.landing_path=url.pathname;delete data.referrer_host;
+        try{var entryHost=new URL(document.referrer).hostname.toLowerCase();if(/^[a-z0-9](?:[a-z0-9.-]{0,253}[a-z0-9])?$/.test(entryHost)&&!/(^|\.)voyagerballoons\.eu$/.test(entryHost))data.referrer_host=entryHost;}catch(e){}
+      }
+      if(data.referrer_host&&(!/^[a-z0-9](?:[a-z0-9.-]{0,253}[a-z0-9])?$/.test(data.referrer_host)||/(^|\.)voyagerballoons\.eu$/.test(data.referrer_host)))delete data.referrer_host;
+    }
+    fields.forEach(function(k){var v=(k==='landing_path'||k==='referrer_host')?null:url.searchParams.get(k);if(v)data[k]=v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,k.indexOf('utm_')===0?160:500);});
     Object.keys(data).forEach(function(k){if(fields.indexOf(k)<0||typeof data[k]!=='string'||!data[k]||data[k].length>500||/[\u0000-\u001f\u007f]/.test(data[k]))delete data[k];});
     try{if(fields.length)sessionStorage.setItem(key,JSON.stringify(data));else sessionStorage.removeItem(key);}catch(e){}
     if(Object.keys(data).length){
@@ -216,6 +227,10 @@
     try { destination = new URL(link.href, window.location.href); } catch (_error) { return; }
     if (destination.hostname !== 'tienda.voyagerballoons.eu') return;
 
+    var sunsetJourney=/^\/(?:sunset|vuelo-en-globo-segovia-tarde|en\/sunset-balloon-flight-segovia)(?:\.html)?\/?$/.test(window.location.pathname);
+    var choice=window.voyagerMeasurement?window.voyagerMeasurement.consent():{analytics:false,ads:false};
+    // Rebuild only this journey's optional fields, so a withdrawn or narrower choice cannot reuse a decorated link.
+    if(sunsetJourney)['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid','oppref','vb_landing_path','vb_referrer_host'].forEach(function(k){destination.searchParams.delete(k);});
     var acquisition = window.voyagerMeasurement ? window.voyagerMeasurement.attribution() : {};
     destination.searchParams.delete('oppref');
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid','oppref'].forEach(function (field) {
@@ -225,6 +240,7 @@
 
     var referrerHost = '';
     try { referrerHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (_error) {}
+    if(sunsetJourney&&choice.analytics&&acquisition.landing_path)referrerHost=acquisition.referrer_host||'';
     if (window.voyagerMeasurement && window.voyagerMeasurement.consent().analytics && !destination.searchParams.has('gclid') && !destination.searchParams.has('gbraid') && !destination.searchParams.has('wbraid') && !destination.searchParams.has('utm_source') && referrerHost) {
       if (/(^|\.)google\./.test(referrerHost)) {
         destination.searchParams.set('utm_source', 'google');
@@ -234,8 +250,10 @@
         destination.searchParams.set('utm_medium', 'organic');
       }
     }
-    destination.searchParams.set('vb_landing_path', window.location.pathname || '/');
+    if(!sunsetJourney||choice.analytics){
+    destination.searchParams.set('vb_landing_path', sunsetJourney&&acquisition.landing_path?acquisition.landing_path:window.location.pathname || '/');
     if (referrerHost) destination.searchParams.set('vb_referrer_host', referrerHost);
+    }
     link.href = destination.toString();
   }
 
