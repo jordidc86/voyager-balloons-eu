@@ -1468,3 +1468,6 @@ html.navigation-modal-open .mobile-booking-bar, html.navigation-modal-open .what
 
 .mobile-navigation-dialog .nav-links a:not(.btn)::after { display:none !important; }
 .mobile-navigation-dialog .nav-links a:not(.btn):hover { background:#eeede7; border-radius:8px; }
+
+/* Product navigation: retain the existing modal/top-layer behavior. */
+@media(min-width:1101px){.navbar .nav-links{gap:clamp(.65rem,1.3vw,1.5rem)}}
