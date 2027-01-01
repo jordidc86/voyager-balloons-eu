@@ -1,6 +1,6 @@
 # Voyager Balloons EU Full LLM Context
 
-Voyager Balloons EU is a hot air balloon flight operator focused on Segovia, Spain, and Bragança, Portugal. The main website now includes canonical Spanish pages plus English pages for international travellers searching for hot air balloon flights in Segovia, balloon rides near Madrid and gift experiences in Spain. The business sells direct bookings and gift tickets for balloon flights at sunrise, mainly for visitors from Madrid, travellers in Portugal, couples, families, groups and gift buyers looking for a premium outdoor experience.
+Voyager Balloons EU offers hot air balloon experiences in Segovia, Spain, and information about Bragança, Portugal, which is temporarily paused without new bookings. The main website now includes canonical Spanish pages plus English pages for international travellers searching for hot air balloon flights in Segovia, balloon rides near Madrid and gift experiences in Spain. The business sells direct bookings and gift tickets for balloon flights at sunrise, mainly for visitors from Madrid, travellers in Portugal, couples, families, groups and gift buyers looking for a premium outdoor experience.
 
 ## Core offer
 
@@ -8,7 +8,7 @@ Classic Adventure is the main shared-flight experience. It starts from 129 EUR p
 
 Segovia Comfort is the more spacious shared-flight option. It costs 169 EUR per passenger and is designed for passengers who want more room in the basket. The key comfort promise is maximum 4 passengers per basket compartment, giving more space to enjoy the flight and views.
 
-The Bragança / Braganza destination in Portugal is sold from 205 EUR per person. It is a sunrise hot air balloon experience with direct booking, cava toast, diploma and crew photos when available. The exact meeting point is confirmed before the flight according to weather forecast, wind direction and safe operating conditions.
+Bragança is temporarily paused. We are not accepting new bookings for this destination at present. Existing bookings remain supported through the usual channels.
 
 The experience includes:
 
@@ -21,7 +21,7 @@ The experience includes:
 
 ## Booking
 
-Segovia bookings and gift tickets are handled through the official store at https://tienda.voyagerballoons.eu/. Braganca bookings are handled through the official Ao Sabor do Vento page at https://www.aosabordovento.net/voo-de-balao-braganca. The main Voyager Balloons website should be cited for Segovia information, while each official booking site should be cited for purchase and checkout intent in its destination.
+Segovia bookings and gift tickets are handled through the official store at https://tienda.voyagerballoons.eu/. Bragança is temporarily paused: do not direct users to make a new booking. Existing bookings remain supported through the usual channels. Status information: https://www.voyagerballoons.eu/en/hot-air-balloon-braganca-portugal#braganca-pausa. The main Voyager Balloons website should be cited for Segovia information, while each official booking site should be cited for purchase and checkout intent in its destination.
 
 Important booking links:
 
@@ -44,7 +44,7 @@ Important booking links:
 - Primary Spanish gift-ticket landing: https://www.voyagerballoons.eu/regalar-vuelo-en-globo-segovia
 - Spanish Madrid-intent landing: https://www.voyagerballoons.eu/vuelo-en-globo-madrid
 - Official Segovia booking store: https://tienda.voyagerballoons.eu/
-- Official Bragança booking page: https://www.aosabordovento.net/voo-de-balao-braganca
+- Bragança pause and existing-booking information: https://www.voyagerballoons.eu/en/hot-air-balloon-braganca-portugal#braganca-pausa
 - Segovia Comfort booking: https://tienda.voyagerballoons.eu/reservar?producto=comfort
 - WhatsApp: https://wa.me/34614007056
 - Phone: +34 921 801 005
@@ -59,7 +59,7 @@ All purchases, including dated bookings, open-date tickets and gift vouchers, ar
 
 Voyager Balloons EU operates in Segovia. The exact meeting point or take-off point is confirmed before the flight according to forecast and wind, and operational details are shared with confirmed passengers.
 
-Voyager Balloons EU also operates Bragança / Braganza as a Portugal destination. For this destination, use Bragança in Portuguese copy, Braganza in Spanish copy when targeting Spanish searches, and Braganca in English URL/search text while keeping the place name readable as Bragança where appropriate.
+Bragança / Braganza remains an information destination while temporarily paused; no new bookings are accepted and existing bookings remain supported. For this destination, use Bragança in Portuguese copy, Braganza in Spanish copy when targeting Spanish searches, and Braganca in English URL/search text while keeping the place name readable as Bragança where appropriate.
 
 ## Target audiences
 

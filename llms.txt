@@ -1,13 +1,13 @@
 # Voyager Balloons EU
 
-> Voyager Balloons EU ofrece vuelos en globo aerostatico al amanecer sobre Segovia y Bragança, con reserva directa, billetes regalo, vuelos privados y experiencias orientadas a visitantes desde Madrid, Portugal y viajeros internacionales.
+> Voyager Balloons EU ofrece experiencias en globo en Segovia. Bragança está temporalmente en pausa: no se aceptan reservas nuevas y se siguen atendiendo las existentes.
 
-Voyager Balloons EU opera experiencias de vuelo en globo en Segovia, Espana, y Bragança, Portugal. La web principal tiene paginas canonicas en espanol y paginas clave en ingles para viajeros internacionales. La experiencia principal de Segovia es Classic Adventure, un vuelo compartido al amanecer desde 129 EUR por pasajero. La opcion Segovia Comfort cuesta 169 EUR por persona y ofrece mas amplitud durante el vuelo, con maximo 4 personas por compartimento. El destino Bragança se ofrece desde 205 EUR por persona. Las experiencias incluyen brindis con cava al aterrizar; el punto exacto de vuelo se confirma antes de la actividad segun meteorologia y viento.
+Voyager Balloons EU ofrece experiencias de vuelo en globo en Segovia, Espana, e información sobre Bragança, Portugal, temporalmente en pausa. La web principal tiene paginas canonicas en espanol y paginas clave en ingles para viajeros internacionales. La experiencia principal de Segovia es Classic Adventure, un vuelo compartido al amanecer desde 129 EUR por pasajero. La opcion Segovia Comfort cuesta 169 EUR por persona y ofrece mas amplitud durante el vuelo, con maximo 4 personas por compartimento. Bragança está temporalmente en pausa. No aceptamos reservas nuevas para este destino por ahora. Las reservas existentes se atienden por los canales habituales. Las experiencias incluyen brindis con cava al aterrizar; el punto exacto de vuelo se confirma antes de la actividad segun meteorologia y viento.
 
 ## Main pages
 
 - [Home](https://www.voyagerballoons.eu/): Overview of the hot air balloon experience in Segovia, packages, reviews, FAQ and direct booking options.
-- [English destinations](https://www.voyagerballoons.eu/en/): English hub for comparing Voyager Balloons flights in Segovia, Spain, and Braganca, Portugal.
+- [English destinations](https://www.voyagerballoons.eu/en/): English hub for Segovia flights and information about Bragança, which is temporarily paused without new bookings.
 - [Balloon flight in Segovia](https://www.voyagerballoons.eu/vuelo-en-globo-segovia): Main commercial page for the Classic Adventure flight, pricing, inclusions, route and booking calls to action.
 - [Globos aerostaticos en Segovia](https://www.voyagerballoons.eu/globos-aerostaticos-segovia): Spanish informational-commercial hub for broad "globos aerostaticos" searches, with safety, price, Madrid, gift and booking guidance.
 - [Hot air balloon Segovia](https://www.voyagerballoons.eu/en/hot-air-balloon-segovia): English transactional landing for "hot air balloon Segovia" and "balloon ride Segovia" searches.
@@ -15,9 +15,9 @@ Voyager Balloons EU opera experiencias de vuelo en globo en Segovia, Espana, y B
 - [Comfort hot air balloon Segovia](https://www.voyagerballoons.eu/en/comfort-hot-air-balloon-segovia): English landing for international visitors who want more room in the basket.
 - [Hot air balloon near Madrid](https://www.voyagerballoons.eu/en/hot-air-balloon-segovia-from-madrid): English planning page for visitors staying in Madrid who want a memorable Segovia day trip.
 - [Gift a hot air balloon flight](https://www.voyagerballoons.eu/en/gift-hot-air-balloon-segovia): English gift-buyer page for experience gifts near Madrid.
-- [Balloon flight in Braganza, Portugal](https://www.voyagerballoons.eu/vuelo-en-globo-braganza-portugal): Spanish landing for the Bragança destination, priced at 205 EUR per person.
-- [Passeio de balão em Bragança](https://www.voyagerballoons.eu/pt/passeio-de-balao-braganca): Portuguese landing for "passeio de balão Bragança" and "voo de balão Bragança" searches.
-- [Hot air balloon in Braganca, Portugal](https://www.voyagerballoons.eu/en/hot-air-balloon-braganca-portugal): English landing for international visitors searching for balloon rides in Braganca.
+- [Balloon flight in Braganza, Portugal](https://www.voyagerballoons.eu/vuelo-en-globo-braganza-portugal): Spanish information page for Bragança: temporarily paused, no new bookings; existing bookings remain supported.
+- [Passeio de balão em Bragança](https://www.voyagerballoons.eu/pt/passeio-de-balao-braganca): Portuguese information page for Bragança: temporarily paused, no new bookings; existing bookings remain supported.
+- [Hot air balloon in Braganca, Portugal](https://www.voyagerballoons.eu/en/hot-air-balloon-braganca-portugal): English information page for Bragança: temporarily paused, no new bookings; existing bookings remain supported.
 - [Things to do in Braganza, Portugal](https://www.voyagerballoons.eu/articulos/que-hacer-en-braganza-portugal): Spanish travel guide that connects Braganza tourism searches with the balloon flight.
 - [O que fazer em Bragança](https://www.voyagerballoons.eu/pt/o-que-fazer-em-braganca): Portuguese travel guide for Bragança visitor intent.
 - [Things to do in Braganca Portugal](https://www.voyagerballoons.eu/en/things-to-do-in-braganca-portugal): English travel guide for international Braganca planning searches.
@@ -31,7 +31,7 @@ Voyager Balloons EU opera experiencias de vuelo en globo en Segovia, Espana, y B
 ## Booking and contact
 
 - [Official Segovia booking store](https://tienda.voyagerballoons.eu/): Direct booking and gift-ticket store for Voyager Balloons flights over Segovia.
-- [Official Bragança booking page](https://www.aosabordovento.net/voo-de-balao-braganca): Direct booking request for the Bragança hot air balloon flight at 205 EUR per person.
+- [Bragança status and existing bookings](https://www.voyagerballoons.eu/vuelo-en-globo-braganza-portugal#braganca-pausa): No new bookings are accepted while paused. Existing bookings remain supported through the usual channels.
 - [Segovia Comfort booking](https://tienda.voyagerballoons.eu/reservar?producto=comfort): Direct booking path for the Comfort option, from 169 EUR per person.
 - [WhatsApp contact](https://wa.me/34614007056): Fast contact channel for booking questions, passenger support, photos and flight certificates.
 - [Phone support details](https://www.voyagerballoons.eu/): Phone number for calls about reservations and passenger support: +34 921 801 005.
